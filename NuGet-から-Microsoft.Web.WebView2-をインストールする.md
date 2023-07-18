@@ -13,5 +13,5 @@ If ((Get-PackageSource | Where Name -eq nuget.org) -eq $Null){
     Register-PackageSource -Name nuget.org -Location https://www.nuget.org/api/v2 -ProviderName NuGet -Trusted | Out-Null
 }
 Get-PackageSource -Name nuget.org | Set-PackageSource -Trusted | Out-Null
-Install-Package Microsoft.Web.WebView2 | Out-Null
+Install-Package Microsoft.Web.WebView2 -Source https://www.nuget.org/api/v2 | Out-Null
 ```
